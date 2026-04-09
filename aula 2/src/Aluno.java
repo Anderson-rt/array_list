@@ -5,7 +5,6 @@ public class Aluno {
     private String curso;
     private String turma;
 
-    
     public Aluno() {
     }
     public Aluno(String nome, Integer idade, String curso, String turma) {
@@ -38,5 +37,4 @@ public class Aluno {
     public void setTurma(String turma) {
         this.turma = turma;
     }
-    
 }
