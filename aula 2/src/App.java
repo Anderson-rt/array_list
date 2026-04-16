@@ -9,7 +9,7 @@ public class App {
         Scanner sc = new Scanner(System.in);
         Integer opcao = 0;
         while(opcao != 6){
-            System.out.println("Este é um CRUD de alunos! Digite 1 para cadastrar\nDigite 2 para mostrar"); 
+            System.out.println("Este é um CRUD de alunos! Digite 1 para cadastrar\\nDigite 2 para mostrar\\nDigite 3 para deletar\nDigite 4 para deletar"); 
             opcao = sc.nextInt();
             switch (opcao) {
                 case 1:
@@ -25,12 +25,15 @@ public class App {
                     Integer id = sc.nextInt();
                     deletar(id);
                     break;
-                    case 4:
-                        mostrar();
-                        System.out.println("Digite o id a ser editado: ");
-                        Integer id2 = sc.nextInt();
-                        editar(id2);
-                        break;
+                case 4:
+                     mostrar();
+                     System.out.println("Digite o id a ser editado: ");
+                    Integer id2 = sc.nextInt();
+                    editar(id2);
+                    break;
+                case 5:
+                    filtrarPorname();
+                    break;        
             }
         }
     }
@@ -94,6 +97,25 @@ public class App {
             System.out.println("Digite a nova turma é:");
             aluno.setTurma(sc2.nextLine());
          }
+         System.out.println("Nova idade ("+ aluno.getIdade() + "): ");
+         aluno.setIdade(sc.nextInt()); 
+
+         {
+            System.out.println("Aluno editado com sucesso");
+         }
     }
+public static void filtrarPorname(){
+    Scanner sc = new Scanner(System.in);
+    String nome;
+    System.out.println("Digite o nome a ser filtrado: ");
+    nome = sc.nextLine();
+    for(Aluno individuo : alunos){
+        if(individuo.getNome().contains(nome)){
+            System.out.println("Nome: "+individuo.getNome());
+            System.out.println("Turma: "+individuo.getTurma());
+            System.out.println("----------------------");
+        }
+    }
+}
 
  }
